@@ -19,3 +19,6 @@ Wiki-Exemple/
 .build/
 .swiftpm/
 Package.resolved
+
+# Fichiers .dmg fabriqués par scripts/make-dmg.sh
+dist/

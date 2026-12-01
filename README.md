@@ -30,6 +30,32 @@ Raccourcis par défaut ci-dessous. Tous se changent dans **Réglages › Raccour
 | Clic droit | Renommer, déplacer, monter/descendre, corbeille, afficher dans le Finder |
 | Glisser-déposer | Déplacer une page ou un dossier dans un autre dossier |
 
+## Installer (fichier .dmg)
+
+**Sur ton Mac** :
+
+```bash
+./scripts/make-dmg.sh
+```
+
+Le fichier `dist/Cairn-<version>.dmg` est créé. Ouvre-le, glisse **Cairn** sur **Applications**, éjecte-le. Cairn se lance ensuite comme n'importe quelle app : ⌘Espace, « Cairn », ↩ (ou Launchpad, ou le Dock).
+
+**Sur un autre Mac** (le tien ou celui d'un ami) : copie le `.dmg` (AirDrop, clé USB, message…), puis même chose. L'app n'est pas notarisée par Apple, donc macOS la bloque au premier lancement :
+
+1. Double-clique sur Cairn dans Applications : macOS refuse de l'ouvrir. Clique sur **OK** (pas sur « Placer dans la corbeille »).
+2. Ouvre **Réglages Système › Confidentialité et sécurité**, descends jusqu'au message sur Cairn et clique sur **Ouvrir quand même**, puis confirme avec ton mot de passe.
+
+Les lancements suivants sont normaux. Il faut macOS 14 (Sonoma) ou plus récent.
+
+**Sans Mac de développement** : chaque push sur GitHub fabrique aussi le `.dmg` (onglet Actions, dernière exécution, fichier « Cairn-dmg »). Un tag `v…` (`git tag v0.2 && git push origin v0.2`) le publie dans les Releases du dépôt, téléchargeable par tous.
+
+**Distribuer sans l'étape « Ouvrir quand même »** : il faut un compte Apple Developer (99 USD par an), un certificat « Developer ID Application », puis :
+
+```bash
+xcrun notarytool store-credentials cairn-notary   # une fois : identifiant Apple + mot de passe d'app
+NOTARY_PROFILE=cairn-notary ./scripts/make-dmg.sh --developer-id
+```
+
 ## Au clavier
 
 | Touche | Effet |
